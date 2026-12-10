@@ -42,25 +42,28 @@
   header {
     background-color: var(--primary);
     color: #fff;
-    padding: 10px 10px;
+    padding: 10px 12px;
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
     width: 100%;
+    max-width: 100%;
   }
 
   .header-inner {
     max-width: 1000px;
+    width: 100%;
     margin: 0 auto;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 8px;
   }
 
   h1 {
     font-size: 1.15rem;
     font-weight: 700;
-    white-space: nowrap;
+    line-height: 1.3;
+    max-width: 100%;
   }
 
   .header-controls {
@@ -68,6 +71,7 @@
     align-items: center;
     gap: 5px;
     flex-wrap: wrap;
+    max-width: 100%;
   }
 
   .year-select {
@@ -406,12 +410,16 @@
     .header-inner {
       flex-direction: column;
       align-items: flex-start;
-      gap: 8px;
+      gap: 6px;
     }
 
     h1 {
-      font-size: 1rem;
+      font-size: clamp(0.85rem, 4.2vw, 1.02rem);
+      display: block;
       width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .header-controls {
