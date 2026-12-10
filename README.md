@@ -432,22 +432,24 @@
       gap: 6px;
     }
     .summary-card {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      align-items: center;
-      column-gap: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
       padding: 10px 14px;
       text-align: left;
     }
     .summary-label {
       margin-bottom: 0;
-      font-size: 0.85rem;
-      white-space: nowrap;
+      font-size: 0.78rem;
+      white-space: normal;
+      line-height: 1.3;
     }
     .summary-value {
-      font-size: 1.05rem;
+      font-size: 1.15rem;
       white-space: nowrap;
-      text-align: right;
+      text-align: left;
+      width: 100%;
     }
 
     .member-card {
