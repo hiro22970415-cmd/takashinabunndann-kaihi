@@ -42,7 +42,7 @@
   header {
     background-color: var(--primary);
     color: #fff;
-    padding: 12px 12px;
+    padding: 10px 10px;
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
     width: 100%;
   }
@@ -54,11 +54,11 @@
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px;
   }
 
   h1 {
-    font-size: 1.08rem;
+    font-size: 1.15rem;
     font-weight: 700;
     white-space: nowrap;
   }
@@ -66,15 +66,15 @@
   .header-controls {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     flex-wrap: wrap;
   }
 
   .year-select {
-    padding: 5px 8px;
+    padding: 4px 6px;
     border-radius: 6px;
     border: none;
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     font-weight: bold;
     background: #fff;
     color: var(--text);
@@ -84,9 +84,9 @@
     background: rgba(255,255,255,0.2);
     color: #fff;
     border: 1px solid rgba(255,255,255,0.4);
-    padding: 5px 8px;
+    padding: 4px 7px;
     border-radius: 6px;
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     cursor: pointer;
     font-weight: 600;
     white-space: nowrap;
@@ -401,6 +401,10 @@
 
   /* OPPOなどスマホ画面幅向けレイアウト（760px以下） */
   @media (max-width: 760px) {
+    h1 {
+      font-size: 0.94rem;
+    }
+
     .summary-grid {
       grid-template-columns: 1fr;
       gap: 6px;
@@ -409,15 +413,20 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       padding: 10px 14px;
       text-align: left;
     }
     .summary-label {
       margin-bottom: 0;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .summary-value {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
+      white-space: nowrap;
+      text-align: right;
     }
 
     .member-card {
