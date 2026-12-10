@@ -2,8 +2,8 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>消防団 会費徴収管理 (西暦管理対応)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>消防団 会費徴収管理</title>
 <!-- Google Identity Services & API Client -->
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="https://apis.google.com/js/api.js" async defer></script>
@@ -25,21 +25,26 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+    min-width: 0;
   }
 
-  body {
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
     background-color: var(--bg);
     color: var(--text);
-    line-height: 1.5;
-    padding-bottom: 50px;
+    line-height: 1.45;
+    padding-bottom: 48px;
   }
 
   header {
     background-color: var(--primary);
     color: #fff;
-    padding: 14px 20px;
+    padding: 12px 12px;
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    width: 100%;
   }
 
   .header-inner {
@@ -49,26 +54,27 @@
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 8px;
   }
 
   h1 {
-    font-size: 1.2rem;
+    font-size: 1.08rem;
     font-weight: 700;
+    white-space: nowrap;
   }
 
   .header-controls {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     flex-wrap: wrap;
   }
 
   .year-select {
-    padding: 6px 10px;
+    padding: 5px 8px;
     border-radius: 6px;
     border: none;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     font-weight: bold;
     background: #fff;
     color: var(--text);
@@ -78,11 +84,12 @@
     background: rgba(255,255,255,0.2);
     color: #fff;
     border: 1px solid rgba(255,255,255,0.4);
-    padding: 6px 10px;
+    padding: 5px 8px;
     border-radius: 6px;
-    font-size: 0.85rem;
+    font-size: 0.78rem;
     cursor: pointer;
     font-weight: 600;
+    white-space: nowrap;
   }
   .btn-header:hover { background: rgba(255,255,255,0.3); }
   .btn-sync-active { background: #fff; color: var(--primary); border-color: #fff; }
@@ -90,8 +97,8 @@
   .sync-bar {
     background: #e3f2fd;
     color: #0d47a1;
-    font-size: 0.8rem;
-    padding: 6px 20px;
+    font-size: 0.76rem;
+    padding: 5px 12px;
     text-align: center;
     border-bottom: 1px solid #bbdefb;
     display: none;
@@ -100,34 +107,35 @@
 
   .container {
     max-width: 1000px;
-    margin: 18px auto;
-    padding: 0 16px;
+    width: 100%;
+    margin: 12px auto;
+    padding: 0 10px;
   }
 
   /* サマリーカード */
   .summary-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin-bottom: 18px;
+    gap: 10px;
+    margin-bottom: 12px;
   }
 
   .summary-card {
     background: var(--card);
-    padding: 14px 16px;
+    padding: 12px;
     border-radius: 10px;
     box-shadow: 0 1px 3px rgba(0,0,0,0.08);
     text-align: center;
   }
 
   .summary-label {
-    font-size: 0.8rem;
+    font-size: 0.76rem;
     color: var(--muted);
-    margin-bottom: 4px;
+    margin-bottom: 3px;
   }
 
   .summary-value {
-    font-size: 1.35rem;
+    font-size: 1.15rem;
     font-weight: 700;
   }
 
@@ -138,20 +146,22 @@
   /* 団員追加フォーム */
   .add-box {
     background: var(--card);
-    padding: 14px;
+    padding: 10px;
     border-radius: 10px;
     box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     display: flex;
-    gap: 10px;
+    gap: 8px;
+    width: 100%;
   }
 
   .add-box input {
     flex: 1;
-    padding: 10px 12px;
+    width: 100%;
+    padding: 9px 10px;
     border: 1px solid var(--border);
     border-radius: 6px;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
   }
 
   /* フィルター＆検索バー */
@@ -160,25 +170,29 @@
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 14px;
+    gap: 8px;
+    margin-bottom: 12px;
   }
 
   .filter-tabs {
     display: flex;
-    gap: 6px;
+    gap: 5px;
     flex-wrap: wrap;
+    width: 100%;
   }
 
   .filter-btn {
-    padding: 6px 12px;
+    flex: 1;
+    padding: 6px 6px;
     border: 1px solid var(--border);
     background: #fff;
-    border-radius: 20px;
-    font-size: 0.85rem;
+    border-radius: 16px;
+    font-size: 0.78rem;
     cursor: pointer;
     color: var(--muted);
     font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
   }
 
   .filter-btn.active {
@@ -188,46 +202,49 @@
   }
 
   .search-input {
-    padding: 6px 12px;
+    padding: 7px 12px;
     border: 1px solid var(--border);
-    border-radius: 20px;
+    border-radius: 16px;
     font-size: 0.85rem;
-    width: 180px;
+    width: 100%;
+    background: #fff;
   }
 
   .btn {
-    padding: 10px 16px;
+    padding: 9px 14px;
     border: none;
     border-radius: 6px;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     font-weight: 600;
     cursor: pointer;
     transition: opacity 0.2s;
+    white-space: nowrap;
   }
 
   .btn:hover { opacity: 0.85; }
   .btn-primary { background: var(--primary); color: #fff; }
-  .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); font-size: 0.85rem; padding: 6px 12px; }
-  .btn-del { background: transparent; color: #888; border: 1px solid #ddd; padding: 4px 10px; font-size: 0.8rem; border-radius: 6px; cursor: pointer; }
+  .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); font-size: 0.82rem; padding: 6px 10px; }
+  .btn-del { background: transparent; color: #888; border: 1px solid #ddd; padding: 3px 8px; font-size: 0.76rem; border-radius: 6px; cursor: pointer; }
   .btn-del:hover { background: #ffebee; color: var(--primary); border-color: var(--primary); }
 
   /* 団員リスト */
   .member-list {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
   }
 
   .member-card {
     background: var(--card);
     border-radius: 10px;
-    padding: 14px 16px;
+    padding: 12px;
     box-shadow: 0 1px 3px rgba(0,0,0,0.08);
     display: grid;
     grid-template-columns: 1.4fr 3.2fr 1fr auto;
     align-items: center;
-    gap: 12px;
-    border-left: 5px solid #ccc;
+    gap: 10px;
+    border-left: 4px solid #ccc;
+    width: 100%;
   }
 
   .member-card.status-full { border-left-color: var(--success); }
@@ -236,39 +253,45 @@
 
   .member-name {
     font-weight: 700;
-    font-size: 1.05rem;
+    font-size: 1rem;
+    word-break: break-word;
   }
 
   .checks-area {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
+    width: 100%;
   }
 
   .checks-group {
     display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
+    gap: 6px;
+    width: 100%;
   }
 
   .check-label {
+    flex: 1;
     display: flex;
     align-items: center;
-    gap: 6px;
+    justify-content: center;
+    gap: 4px;
     background: #f8f9fa;
     border: 1px solid var(--border);
-    padding: 6px 10px;
+    padding: 7px 4px;
     border-radius: 6px;
     cursor: pointer;
-    font-size: 0.88rem;
+    font-size: 0.78rem;
     user-select: none;
+    white-space: nowrap;
   }
 
   .check-label input[type="checkbox"] {
-    width: 17px;
-    height: 17px;
+    width: 15px;
+    height: 15px;
     accent-color: var(--primary);
     cursor: pointer;
+    flex-shrink: 0;
   }
 
   .check-label.checked {
@@ -280,42 +303,45 @@
   /* 徴収日表示エリア */
   .dates-row {
     display: flex;
-    gap: 12px;
+    gap: 6px;
     flex-wrap: wrap;
-    font-size: 0.8rem;
+    font-size: 0.74rem;
     color: var(--muted);
+    width: 100%;
   }
 
   .date-item {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: 3px;
     background: #f1f3f4;
-    padding: 2px 8px;
+    padding: 2px 6px;
     border-radius: 4px;
+    max-width: 100%;
   }
 
   .date-item input[type="date"] {
     border: none;
     background: transparent;
-    font-size: 0.8rem;
+    font-size: 0.74rem;
     color: var(--text);
     font-family: inherit;
     cursor: pointer;
+    max-width: 108px;
   }
 
   .member-amount {
     text-align: right;
     font-weight: 700;
-    font-size: 1.05rem;
+    font-size: 1rem;
   }
 
   .badge {
     display: inline-block;
-    font-size: 0.72rem;
-    padding: 2px 6px;
+    font-size: 0.7rem;
+    padding: 1px 5px;
     border-radius: 4px;
-    margin-left: 6px;
+    margin-left: 4px;
     vertical-align: middle;
   }
   .badge-full { background: #e8f5e9; color: var(--success); }
@@ -330,7 +356,7 @@
     display: none;
     justify-content: center;
     align-items: center;
-    padding: 16px;
+    padding: 14px;
     z-index: 1000;
   }
   .modal-backdrop.open { display: flex; }
@@ -339,52 +365,60 @@
     border-radius: 12px;
     max-width: 480px;
     width: 100%;
-    padding: 20px;
+    padding: 18px;
     box-shadow: 0 4px 20px rgba(0,0,0,0.2);
   }
-  .modal h2 { font-size: 1.1rem; margin-bottom: 10px; }
-  .modal p { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; line-height: 1.5; }
+  .modal h2 { font-size: 1.05rem; margin-bottom: 8px; }
+  .modal p { font-size: 0.82rem; color: var(--muted); margin-bottom: 12px; line-height: 1.45; }
   .modal input {
     width: 100%;
     padding: 8px 10px;
     border: 1px solid var(--border);
     border-radius: 6px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     font-size: 0.9rem;
   }
   .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
 
   .data-tools {
-    margin-top: 28px;
-    padding-top: 16px;
+    margin-top: 20px;
+    padding-top: 14px;
     border-top: 1px solid var(--border);
     display: flex;
     justify-content: flex-end;
-    gap: 10px;
+    gap: 8px;
     flex-wrap: wrap;
   }
 
   .empty-msg {
     text-align: center;
-    padding: 40px 20px;
+    padding: 32px 14px;
     color: var(--muted);
     background: var(--card);
     border-radius: 10px;
+    font-size: 0.9rem;
   }
 
-  /* スマホ向けレスポンシブ調整 */
+  /* OPPOなどスマホ画面幅向けレイアウト（760px以下） */
   @media (max-width: 760px) {
-    .summary-grid { grid-template-columns: 1fr; gap: 8px; }
+    .summary-grid {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
     .summary-card {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 16px;
+      padding: 10px 14px;
+      text-align: left;
     }
-    .summary-label { margin-bottom: 0; font-size: 0.9rem; }
-    .summary-value { font-size: 1.2rem; }
-
-    .search-input { width: 100%; }
+    .summary-label {
+      margin-bottom: 0;
+      font-size: 0.84rem;
+    }
+    .summary-value {
+      font-size: 1.1rem;
+    }
 
     .member-card {
       grid-template-columns: 1fr auto;
@@ -392,14 +426,31 @@
         "name del"
         "checks checks"
         "amount amount";
-      gap: 10px;
+      gap: 8px;
+      padding: 10px;
     }
-    .member-name { grid-area: name; }
-    .del-area { grid-area: del; }
-    .checks-area { grid-area: checks; }
-    .checks-group { justify-content: space-between; }
-    .check-label { flex: 1; justify-content: center; font-size: 0.82rem; padding: 8px 4px; }
-    .member-amount { grid-area: amount; text-align: right; border-top: 1px dashed var(--border); padding-top: 8px; }
+    .member-name {
+      grid-area: name;
+      font-size: 0.96rem;
+    }
+    .del-area {
+      grid-area: del;
+    }
+    .checks-area {
+      grid-area: checks;
+    }
+    .check-label {
+      font-size: 0.75rem;
+      padding: 7px 3px;
+      gap: 3px;
+    }
+    .member-amount {
+      grid-area: amount;
+      text-align: right;
+      border-top: 1px dashed var(--border);
+      padding-top: 6px;
+      font-size: 0.96rem;
+    }
   }
 </style>
 </head>
@@ -412,7 +463,7 @@
       <select id="yearSelect" class="year-select" onchange="changeYear()"></select>
       <button class="btn-header" onclick="openAddYearModal()">＋ 年追加</button>
       <button id="driveAuthBtn" class="btn-header" onclick="handleDriveAuth()" style="display:none;">☁️ Drive同期</button>
-      <button class="btn-header" onclick="openSettings()">⚙️ 同期設定</button>
+      <button class="btn-header" onclick="openSettings()">⚙️ 設定</button>
     </div>
   </div>
 </header>
@@ -438,7 +489,7 @@
 
   <!-- 団員追加 -->
   <div class="add-box">
-    <input type="text" id="memberNameInput" placeholder="新しい団員名を入力（例：山田 太郎）" onkeypress="if(event.key==='Enter') addMember()">
+    <input type="text" id="memberNameInput" placeholder="団員名を入力（例：山田 太郎）" onkeypress="if(event.key==='Enter') addMember()">
     <button class="btn btn-primary" onclick="addMember()">＋ 追加</button>
   </div>
 
@@ -446,9 +497,9 @@
   <div class="filter-bar">
     <div class="filter-tabs">
       <button class="filter-btn active" data-filter="all" onclick="setFilter('all')">全員</button>
-      <button class="filter-btn" data-filter="none" onclick="setFilter('none')">未納のみ</button>
-      <button class="filter-btn" data-filter="half" onclick="setFilter('half')">一部納付</button>
-      <button class="filter-btn" data-filter="full" onclick="setFilter('full')">完納のみ</button>
+      <button class="filter-btn" data-filter="none" onclick="setFilter('none')">未納</button>
+      <button class="filter-btn" data-filter="half" onclick="setFilter('half')">一部</button>
+      <button class="filter-btn" data-filter="full" onclick="setFilter('full')">完納</button>
     </div>
     <input type="text" id="searchInput" class="search-input" placeholder="🔍 名前で検索..." oninput="render()">
   </div>
@@ -778,7 +829,7 @@
           badgeHtml = '<span class="badge badge-full">完納</span>';
         } else if (amount === FEE_HALF) {
           statusClass = 'status-half';
-          badgeHtml = '<span class="badge badge-half">一部納付</span>';
+          badgeHtml = '<span class="badge badge-half">一部</span>';
         }
 
         let datesHtml = '';
@@ -787,13 +838,13 @@
           if (m.firstHalf) {
             datesHtml += `
               <label class="date-item">
-                前期領収日: <input type="date" value="${m.firstDate || ''}" onchange="updateDate(${m.id}, 'first', this.value)">
+                前期日: <input type="date" value="${m.firstDate || ''}" onchange="updateDate(${m.id}, 'first', this.value)">
               </label>`;
           }
           if (m.secondHalf) {
             datesHtml += `
               <label class="date-item">
-                後期領収日: <input type="date" value="${m.secondDate || ''}" onchange="updateDate(${m.id}, 'second', this.value)">
+                後期日: <input type="date" value="${m.secondDate || ''}" onchange="updateDate(${m.id}, 'second', this.value)">
               </label>`;
           }
           datesHtml += '</div>';
@@ -806,15 +857,15 @@
               <div class="checks-group">
                 <label class="check-label ${m.firstHalf ? 'checked' : ''}">
                   <input type="checkbox" ${m.firstHalf ? 'checked' : ''} onchange="togglePayment(${m.id}, 'first')">
-                  前期 (1.5万)
+                  前期(1.5万)
                 </label>
                 <label class="check-label ${m.secondHalf ? 'checked' : ''}">
                   <input type="checkbox" ${m.secondHalf ? 'checked' : ''} onchange="togglePayment(${m.id}, 'second')">
-                  後期 (1.5万)
+                  後期(1.5万)
                 </label>
                 <label class="check-label ${isBoth ? 'checked' : ''}">
                   <input type="checkbox" ${isBoth ? 'checked' : ''} onchange="togglePayment(${m.id}, 'both')">
-                  前後期 (3万)
+                  前後期(3万)
                 </label>
               </div>
               ${datesHtml}
