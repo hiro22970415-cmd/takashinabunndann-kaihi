@@ -403,8 +403,20 @@
 
   /* OPPOなどスマホ画面幅向けレイアウト（760px以下） */
   @media (max-width: 760px) {
+    .header-inner {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
     h1 {
-      font-size: 0.94rem;
+      font-size: 1rem;
+      width: 100%;
+    }
+
+    .header-controls {
+      width: 100%;
+      justify-content: flex-start;
     }
 
     .summary-grid {
