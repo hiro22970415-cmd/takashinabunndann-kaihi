@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>消防団 会費徴収管理 (クラウド同期・日付記録対応)</title>
+<title>消防団 会費徴収管理 (西暦管理対応)</title>
 <!-- Google Identity Services & API Client -->
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="https://apis.google.com/js/api.js" async defer></script>
@@ -322,7 +322,7 @@
   .badge-half { background: #fff3e0; color: var(--warning); }
   .badge-none { background: #ffebee; color: var(--primary); }
 
-  /* モーダル（Google Drive設定） */
+  /* モーダル */
   .modal-backdrop {
     position: fixed;
     inset: 0;
@@ -409,11 +409,8 @@
   <div class="header-inner">
     <h1>🚒 消防団 会費徴収管理</h1>
     <div class="header-controls">
-      <select id="yearSelect" class="year-select" onchange="changeYear()">
-        <option value="2025">令和7年度 (2025)</option>
-        <option value="2026" selected>令和8年度 (2026)</option>
-        <option value="2027">令和9年度 (2027)</option>
-      </select>
+      <select id="yearSelect" class="year-select" onchange="changeYear()"></select>
+      <button class="btn-header" onclick="openAddYearModal()">＋ 年追加</button>
       <button id="driveAuthBtn" class="btn-header" onclick="handleDriveAuth()" style="display:none;">☁️ Drive同期</button>
       <button class="btn-header" onclick="openSettings()">⚙️ 同期設定</button>
     </div>
@@ -467,6 +464,19 @@
   </div>
 </div>
 
+<!-- 任意の西暦追加モーダル -->
+<div id="addYearModal" class="modal-backdrop">
+  <div class="modal">
+    <h2>📅 西暦の追加</h2>
+    <p>追加したい西暦（4桁の数字）を入力してください。2026年以降の任意の年を追加できます。</p>
+    <input type="number" id="customYearInput" min="2026" max="2099" placeholder="例: 2028" onkeypress="if(event.key==='Enter') addCustomYear()">
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeAddYearModal()">キャンセル</button>
+      <button class="btn btn-primary" onclick="addCustomYear()">追加して切り替え</button>
+    </div>
+  </div>
+</div>
+
 <!-- Google Drive 設定モーダル -->
 <div id="settingsModal" class="modal-backdrop">
   <div class="modal">
@@ -484,15 +494,20 @@
 </div>
 
 <script>
-  const STORAGE_KEY = 'fire_brigade_dues_v2';
+  const STORAGE_KEY = 'fire_brigade_dues_v4';
+  const CUSTOM_YEARS_KEY = 'fire_brigade_custom_years';
   const CLIENT_ID_KEY = 'fire_brigade_gdrive_client_id';
   const DRIVE_FILE_NAME = 'fire_brigade_dues_data.json';
   const SCOPES = 'https://www.googleapis.com/auth/drive.file';
 
+  // 2026年を起点とした西暦設定（必要に応じて変更可能）
+  const BASE_START_YEAR = 2026;
+  const DEFAULT_SPAN_YEARS = 5; // 2026〜2030年を初期表示
+
   const FEE_HALF = 15000;
   const FEE_FULL = 30000;
 
-  let currentYear = document.getElementById('yearSelect').value;
+  let currentYear = String(BASE_START_YEAR);
   let currentFilter = 'all';
   let allData = loadAllData();
 
@@ -500,6 +515,86 @@
   let tokenClient = null;
   let accessToken = null;
   let driveFileId = null;
+
+  function getCustomYears() {
+    const raw = localStorage.getItem(CUSTOM_YEARS_KEY);
+    if (!raw) return [];
+    try {
+      const arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr.map(Number).filter(n => !Number.isNaN(n)) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveCustomYears(years) {
+    localStorage.setItem(CUSTOM_YEARS_KEY, JSON.stringify(years));
+  }
+
+  function getYearList() {
+    const set = new Set();
+    for (let y = BASE_START_YEAR; y < BASE_START_YEAR + DEFAULT_SPAN_YEARS; y++) {
+      set.add(y);
+    }
+    Object.keys(allData).forEach(key => {
+      if (/^\d{4}$/.test(key)) {
+        set.add(Number(key));
+      }
+    });
+    getCustomYears().forEach(y => set.add(y));
+    return Array.from(set).sort((a, b) => a - b);
+  }
+
+  function initYearOptions(selectedYear = null) {
+    const select = document.getElementById('yearSelect');
+    const years = getYearList();
+    select.innerHTML = '';
+
+    years.forEach(y => {
+      const opt = document.createElement('option');
+      opt.value = String(y);
+      opt.textContent = `${y}年`;
+      select.appendChild(opt);
+    });
+
+    const targetYear = selectedYear ? String(selectedYear) : String(BASE_START_YEAR);
+    if (years.includes(Number(targetYear))) {
+      select.value = targetYear;
+    } else if (years.length > 0) {
+      select.value = String(years[0]);
+    }
+    currentYear = select.value;
+  }
+
+  function openAddYearModal() {
+    const input = document.getElementById('customYearInput');
+    input.value = String(Math.max(BASE_START_YEAR, Number(currentYear) + 1));
+    document.getElementById('addYearModal').classList.add('open');
+    input.focus();
+  }
+
+  function closeAddYearModal() {
+    document.getElementById('addYearModal').classList.remove('open');
+  }
+
+  function addCustomYear() {
+    const input = document.getElementById('customYearInput');
+    const yearNum = Number(input.value);
+    if (!Number.isInteger(yearNum) || yearNum < 1900 || yearNum > 2099) {
+      alert('1900〜2099の西暦を4桁の数字で入力してください。');
+      return;
+    }
+
+    const customYears = getCustomYears();
+    if (!customYears.includes(yearNum)) {
+      customYears.push(yearNum);
+      saveCustomYears(customYears);
+    }
+
+    closeAddYearModal();
+    initYearOptions(yearNum);
+    changeYear();
+  }
 
   function getTodayStr() {
     const d = new Date();
@@ -540,7 +635,7 @@
     const prevMembers = getYearMembers();
     currentYear = document.getElementById('yearSelect').value;
     if (!allData[currentYear] || allData[currentYear].length === 0) {
-      if (prevMembers.length > 0 && confirm(`${currentYear}年度のデータがありません。現在の団員名簿（${prevMembers.length}名）を未納状態で引き継ぎますか？`)) {
+      if (prevMembers.length > 0 && confirm(`${currentYear}年のデータがありません。現在の団員名簿（${prevMembers.length}名）を未納状態で引き継ぎますか？`)) {
         allData[currentYear] = prevMembers.map(m => ({
           id: Date.now() + Math.random(),
           name: m.name,
@@ -595,7 +690,6 @@
     }
   }
 
-  // チェックボックスと徴収日の連動
   function togglePayment(id, type) {
     const members = getYearMembers();
     const m = members.find(item => item.id === id);
@@ -653,14 +747,12 @@
     let fullPaidCount = 0;
     const totalTarget = members.length * FEE_FULL;
 
-    // 全体集計はフィルターに関係なく全団員から計算
     members.forEach(m => {
       const amt = calcAmount(m);
       totalCollected += amt;
       if (amt === FEE_FULL) fullPaidCount++;
     });
 
-    // 表示用の絞り込み
     const filtered = members.filter(m => {
       const amt = calcAmount(m);
       if (currentFilter === 'none' && amt !== 0) return false;
@@ -689,7 +781,6 @@
           badgeHtml = '<span class="badge badge-half">一部納付</span>';
         }
 
-        // 徴収日の表示HTML
         let datesHtml = '';
         if (m.firstHalf || m.secondHalf) {
           datesHtml = '<div class="dates-row">';
@@ -768,6 +859,7 @@
         if (confirm('現在のデータを上書きして復元しますか？')) {
           allData = imported;
           saveAllData();
+          initYearOptions(currentYear);
           render();
           alert('データを復元しました。');
         }
@@ -861,10 +953,10 @@
         });
         const cloudData = await fileRes.json();
 
-        // クラウド側が新しい場合は取り込み、ローカルが新しい場合はアップロード
         if ((cloudData._updatedAt || 0) > (allData._updatedAt || 0)) {
           allData = cloudData;
           saveAllData(true);
+          initYearOptions(currentYear);
           render();
           setSyncStatus(`✅ Google Drive から最新データを読み込みました (${new Date().toLocaleTimeString()})`);
         } else {
@@ -916,6 +1008,7 @@
 
   // 初期化
   window.addEventListener('load', () => {
+    initYearOptions();
     initGoogleDrive();
     render();
   });
