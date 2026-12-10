@@ -129,14 +129,16 @@
   }
 
   .summary-label {
-    font-size: 0.76rem;
+    font-size: 0.78rem;
     color: var(--muted);
     margin-bottom: 3px;
+    white-space: nowrap;
   }
 
   .summary-value {
     font-size: 1.15rem;
     font-weight: 700;
+    white-space: nowrap;
   }
 
   .val-collected { color: var(--success); }
@@ -410,10 +412,10 @@
       gap: 6px;
     }
     .summary-card {
-      display: flex;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: auto 1fr;
       align-items: center;
-      gap: 8px;
+      column-gap: 12px;
       padding: 10px 14px;
       text-align: left;
     }
@@ -421,7 +423,6 @@
       margin-bottom: 0;
       font-size: 0.85rem;
       white-space: nowrap;
-      flex-shrink: 0;
     }
     .summary-value {
       font-size: 1.05rem;
